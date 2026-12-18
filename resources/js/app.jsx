@@ -4,16 +4,19 @@ import { data } from "./ui";
 import Login from "./Login";
 import { view } from "./portal";
 import Student from "./Student";
+import Office from "./office/Office";
 import Staff from "./Staff";
 
 function PublicSite() {
   const { html, page, desc } = view(new URL(location.href), data.rows, {});
   useEffect(() => {
-    document.title = page + " · " + data.school;
+    if (!document.querySelector('meta[property="og:title"]'))
+      document.title = page + " · " + data.school;
     const meta = document.createElement("meta");
     meta.name = "description";
     meta.content = desc;
-    document.head.append(meta);
+    if (!document.querySelector('meta[name="description"]'))
+      document.head.append(meta);
     for (const source of [
       "/motion.js",
       "/main.js",
@@ -36,8 +39,9 @@ const Page = {
   login: Login,
   student: Student,
   staff: Staff,
+  office: Office,
 }[data.screen];
-if (["student", "staff"].includes(data.screen)) {
+if (["student", "staff", "office"].includes(data.screen)) {
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) location.reload();
   });

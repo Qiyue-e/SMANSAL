@@ -1,3 +1,4 @@
+import { rich } from "./rich";
 import {
   base,
   photos,
@@ -98,8 +99,15 @@ export function view(
       } as Data
     )[path] ||
     "Halaman tidak ditemukan";
+  const mediaAlt = new Map(
+    rows.flatMap((r) =>
+      Array.isArray(r.data.media)
+        ? r.data.media.map((m) => ["/media/" + m.id, m.description] as const)
+        : [],
+    ),
+  );
   const img = (src: string, cls = "") =>
-    `<img loading="lazy" class="${cls}" src="${e(src)}" alt="${e(images[src] || photos[src])}">`;
+    `<img loading="lazy" class="${cls}" src="${e(src)}" alt="${e(mediaAlt.get(src) || images[src] || photos[src])}">`;
   const contact = `<div class="contact">${[
     ["map-pin", school.address],
     ["clock", school.hours + " " + zone],
@@ -126,7 +134,7 @@ export function view(
             const item = { ...r, data: d },
               event = r.kind === "Agenda",
               date = d.start || d.date;
-            return `<article><a href="${href(item)}">${event ? `<div class="day">${e(date.slice(8, 10))}<span>${tanggal(date, true).split(" ")[1]}</span></div>` : d.image ? img(d.image) : icon("megaphone")}<div><small>${event ? e(d.place) + " · " + d.start.slice(11) + " " + zone : e(tanggal(date))}</small><h3>${e(d.title)}</h3>${event && d.status !== "Sesuai jadwal" ? e(d.status) : ""}</div></a></article>`;
+            return `<article><a href="${href(item)}">${event ? `<div class="day">${e(date.slice(8, 10))}<span>${tanggal(date, true).split(" ")[1]}</span></div>` : d.thumb || d.image ? img(d.thumb ? "/media/" + d.thumb : d.image) : icon("megaphone")}<div><small>${event ? e(d.place) + " · " + d.start.slice(11) + " " + zone : e(tanggal(date))}</small><h3>${e(d.title)}</h3>${item.kind === "Berita" && d.summary ? para(d.summary) : ""}${event && d.status !== "Sesuai jadwal" ? e(d.status) : ""}</div></a></article>`;
           })
           .join("")}</div>`
       : para(empty);
@@ -171,7 +179,12 @@ export function view(
  <section class="quick enter" aria-label="Akses cepat">${quick.map(([i, n, c, h]) => `<div><a href="${h}"><span class="tile">${icon(i)}</span><div><h3>${n}</h3><small>${e(c)}</small></div></a></div>`).join("")}</section>
  <section id="program-pilihan" tabindex="-1">${heading("Program Pilihan", "/program", "Lihat semua program")}${cards(programs.filter((r) => r.data.featured === "Ya").slice(0, 3))}</section>
  <section class="library"><div>${img(school.facilityImage || "/p3.webp", "parallax")}</div><div>${title("Fasilitas Sekolah")}${para(school.facilities)}${link("/profil#fasilitas", "Lihat Fasilitas", "images", "sub")}</div></section>
- <section class="updates"><div>${heading("Berita Terbaru", "/informasi", "Semua berita")}${listing(latest("Berita").slice(0, 3), "Belum ada berita.")}</div><div>${heading("Agenda", "/informasi?tab=Agenda", "Semua agenda")}${listing(events.slice(0, 3), "Belum ada agenda mendatang.")}</div></section>
+ <section class="updates"><div>${heading("Berita Terbaru", "/informasi", "Semua berita")}${listing(
+   latest("Berita")
+     .sort((a, b) => Number(!!b.data.pinned) - Number(!!a.data.pinned))
+     .slice(0, 3),
+   "Belum ada berita.",
+ )}</div><div>${heading("Agenda", "/informasi?tab=Agenda", "Semua agenda")}${listing(events.slice(0, 3), "Belum ada agenda mendatang.")}</div></section>
  <section class="call">${title("Penerimaan Murid Baru")}${link("/penerimaan", cta, "calendar-days")}</section>`;
   } else if (path === "/profil") {
     body = `<h1>${e(school.title)}</h1><section class="split"><div>${title("Sambutan Kepala Sekolah")}${para(school.greeting)}${title("Sejarah")}${para(school.history)}</div><div class="box">${title("Visi")}${para(school.vision)}${title("Misi")}<ul>${lines(school.mission)}</ul></div></section><section id="fasilitas">${title("Fasilitas dan Galeri")}${para(school.facilities)}<div class="cards">${Object.entries(
@@ -221,7 +234,7 @@ export function view(
       const d = item.data;
       page = d.title;
       desc = d.summary || d.body;
-      body = `<article class="detail">${link(index === 2 ? section : "/informasi?tab=" + item.kind, "Kembali ke " + (index === 2 ? "Program" : item.kind), "", "text back")}<h1>${e(page)}</h1><small>${e(d.category || item.kind)} · Diperbarui ${tanggal(local(school.zone, item.edited).slice(0, 10))}</small>${d.image ? img(d.image, "articleimg") : ""}${d.start ? `<p>${tanggal(d.start)} – ${tanggal(d.end)} ${zone}<br>${e(d.place)} · ${e(d.status)}</p>` : ""}${d.summary ? para(d.summary) : ""}${para(d.body)}${d.target ? title("Sasaran Peserta") + para(d.target) : ""}<div class="actions">${index === 2 ? contactButton(d, "Kontak Program") : item.kind === "Pengumuman" ? link("/penerimaan", "Info Penerimaan") : ""}<button id="copy" class="sub">${icon("copy")} Salin tautan</button></div></article>`;
+      body = `<article class="detail">${link(index === 2 ? section : "/informasi?tab=" + item.kind, "Kembali ke " + (index === 2 ? "Program" : item.kind), "", "text back")}<h1>${e(page)}</h1><small>${e(d.category || item.kind)} · Diperbarui ${tanggal(local(school.zone, item.edited).slice(0, 10))}</small>${d.byline ? para(d.byline) : ""}${d.image ? img(d.image, "articleimg").replace("<img ", '<img style="object-position:50% ' + Number(d.focus ?? 50) + '%" ') : ""}${d.start ? `<p>${tanggal(d.start)} – ${tanggal(d.end)} ${zone}<br>${e(d.place)} · ${e(d.status)}</p>` : ""}${d.summary ? para(d.summary) : ""}${d.rich ? rich(d.body, d.media) : para(d.body)}${d.target ? title("Sasaran Peserta") + para(d.target) : ""}<div class="actions">${index === 2 ? contactButton(d, "Kontak Program") : item.kind === "Pengumuman" ? link("/penerimaan", "Info Penerimaan") : ""}<button id="copy" class="sub">${icon("copy")} Salin tautan</button></div></article>`;
     }
   } else if (path === "/penerimaan") {
     body = `<h1>Penerimaan Murid Baru</h1>${

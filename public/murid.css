@@ -1619,3 +1619,105 @@ details .stack {
     margin: 0 !important;
   }
 }
+.tu-panel {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  min-width: 0;
+}
+.tu-panel > summary {
+  justify-content: space-between;
+  font-weight: 700;
+  gap: 14px;
+}
+.tu-panel[open] > summary {
+  color: var(--violet);
+  margin-bottom: 15px;
+}
+.tu-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+}
+.tu-actions > input,
+.tu-actions > select {
+  width: auto;
+  flex: 1;
+  min-width: 140px;
+}
+.tu-dialog {
+  width: min(620px, 94vw);
+  padding: 24px;
+  border: 0;
+  border-radius: 18px;
+  max-height: 90dvh;
+  color: inherit;
+}
+.tu-dialog::backdrop {
+  background: #0f1c3c66;
+}
+.tu-ticket .stack {
+  margin-block: 16px;
+}
+.tu-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 10px;
+  background: #f2efff;
+  color: #5634b0;
+  padding: 5px 9px;
+}
+.tu-tag.ok {
+  background: #e2f6ee;
+  color: #126c51;
+}
+.tu-tag.bad {
+  background: #ffedf0;
+  color: #ad2742;
+}
+.tu-tag .ic {
+  width: 15px;
+  height: 15px;
+}
+@media screen and (max-width: 740px) {
+  .tu-grid table,
+  .tu-grid tbody,
+  .tu-grid tr {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  .tu-grid tr {
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .tu-grid thead {
+    display: none;
+  }
+  .tu-grid table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    text-align: right;
+    padding: 7px;
+    white-space: normal;
+  }
+  .tu-grid table td:before {
+    content: attr(data-label);
+    font-size: 0.77rem;
+    color: #5a6277;
+  }
+  .inside .sidebar nav {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

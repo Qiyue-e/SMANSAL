@@ -3,9 +3,37 @@ import { data, Form, Brand, Icon, Password, NewPassword, Field } from "./ui";
 export default function Login() {
   const mode = new URLSearchParams(location.search).get("mode"),
     staff = data.staff;
-  const activate = !staff && ["aktivasi", "lupa"].includes(mode);
+  const activate = staff
+    ? mode === "undangan"
+    : ["aktivasi", "lupa"].includes(mode);
+  if (staff && mode === "verifikasi")
+    return (
+      <main className="entry">
+        <section className="login">
+          <div className="loginbox">
+            <Brand staff />
+            <h1>Verifikasi masuk</h1>
+            <p>Periksa email staf. Kode berlaku lima menit.</p>
+            <Form action="/verifikasi" label="Verifikasi">
+              <Field
+                name="pin"
+                label="Kode enam digit"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                pattern="[0-9]{6}"
+              />
+            </Form>
+            <a href="/admin" className="text">
+              Masuk ulang
+            </a>
+          </div>
+        </section>
+      </main>
+    );
   const title = staff
-    ? "Masuk Staf"
+    ? activate
+      ? "Aktivasi staf"
+      : "Masuk Staf"
     : activate
       ? mode === "lupa"
         ? "Atur ulang password"
@@ -20,7 +48,7 @@ export default function Login() {
           <h1>{title}</h1>
           <p>
             {staff
-              ? "Gunakan akun admin atau guru."
+              ? "Gunakan ID pegawai atau email resmi sekolah."
               : activate
                 ? "Minta kode sekali pakai dari tata usaha. Kode berlaku 15 menit."
                 : "Masuk untuk melanjutkan ke Portal Murid."}
@@ -28,17 +56,27 @@ export default function Login() {
           <Form
             action="/sesi"
             label={activate ? "Simpan dan masuk" : "Masuk"}
-            params={{ mode: staff ? "staff" : activate ? "activate" : "login" }}
+            params={{
+              mode: staff
+                ? activate
+                  ? "invite"
+                  : "staff"
+                : activate
+                  ? "activate"
+                  : "login",
+            }}
           >
             <label>
-              {staff ? "Email staf" : "Nomor siswa atau email sekolah"}
+              {staff
+                ? "ID pegawai atau email"
+                : "Nomor siswa atau email sekolah"}
               <span className="field">
                 <Icon name="user-round" />
                 <input
                   name="identifier"
-                  type={staff ? "email" : "text"}
+                  type="text"
                   placeholder={
-                    staff ? "Email staf" : "Nomor atau email sekolah"
+                    staff ? "ID pegawai atau email" : "Nomor atau email sekolah"
                   }
                   autoComplete="username"
                   required
@@ -50,6 +88,7 @@ export default function Login() {
                 <Field
                   label="Kode sekali pakai"
                   name="code"
+                  defaultValue={location.hash.slice(1)}
                   autoComplete="one-time-code"
                 />
                 <NewPassword />

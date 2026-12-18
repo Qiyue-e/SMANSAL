@@ -1,8 +1,10 @@
 <?php
 
+use App\Office\Office;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Schedule;
 use Illuminate\Support\Facades\Validator;
 
 Artisan::command('portal:prepare', function () {
@@ -19,7 +21,7 @@ Artisan::command('portal:prepare', function () {
 Artisan::command('portal:staff {email} {--teacher}', function () {
     $email = strtolower(trim($this->argument('email')));
     $password = $this->secret('Password staf (minimal 15 karakter)');
-    Validator::make(compact('email','password'), [
+    Validator::make(compact('email', 'password'), [
         'email' => 'required|email|max:200|unique:accounts,email',
         'password' => 'required|string|min:15|max:128',
     ])->validate();
@@ -29,3 +31,8 @@ Artisan::command('portal:staff {email} {--teacher}', function () {
     ]);
     $this->info('Akun siap digunakan di /admin.');
 });
+
+Artisan::command('portal:tick', function () {
+    Office::tick();
+});
+Schedule::command('portal:tick')->everyThirtySeconds()->withoutOverlapping();

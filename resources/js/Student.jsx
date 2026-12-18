@@ -12,6 +12,7 @@ import {
   Table,
 } from "./ui";
 import { summary, percent, monday, shift } from "./study";
+import Services from "./office/Services";
 import { tanggal } from "./data";
 
 const links = [
@@ -19,6 +20,7 @@ const links = [
   ["jadwal", "Jadwal Kelas", "calendar-days"],
   ["hasil-studi", "Hasil Studi", "graduation-cap"],
   ["profil", "Profil Siswa", "user-round"],
+  ...(d.role === "student" ? [["layanan", "Layanan TU", "files"]] : []),
 ];
 const params = new URLSearchParams(location.search);
 const [, , section = "", detail] = location.pathname.split("/");
@@ -42,6 +44,7 @@ const url = (page = "", extra = {}) =>
   new URLSearchParams({ semester: term.id, ...extra });
 const term =
   d.terms?.find((t) => t.id === Number(params.get("semester"))) ||
+  d.terms?.find((t) => t.state === "Aktif") ||
   d.terms?.find((t) => t.starts <= d.today) ||
   d.terms?.[0];
 const courses = (d.courses || []).filter((c) => c.term === term?.id);
@@ -53,7 +56,10 @@ const lessons = (d.lessons || [])
     name: map.get(l.course).name,
     teacher: map.get(l.course).teacher,
   }));
-const news = (d.news || []).filter((n) => n.term === term?.id);
+const news = [
+  ...(d.messages || []).map((n) => ({ ...n, id: -n.id })),
+  ...(d.news || []),
+].filter((n) => !n.term || n.term === term?.id);
 
 function Notice({ item }) {
   return (
@@ -76,11 +82,16 @@ function Inbox() {
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     if (item && !item.seen)
-      send("/baca/" + item.id).catch(() => setFailed(true));
+      send(item.id < 0 ? "/pesan/" + -item.id : "/baca/" + item.id).catch(() =>
+        setFailed(true),
+      );
   }, [item]);
   return item ? (
     <Card title={item.title}>
       <p className="pre">{item.body}</p>
+      {item.attachment && (
+        <a href={"/berkas/news/" + -item.id}>Unduh lampiran</a>
+      )}
       {failed && <p>Gagal menandai sebagai dibaca.</p>}
       <a className="text" href={url("notifikasi")}>
         Semua notifikasi
@@ -340,7 +351,11 @@ function Correction({ lesson }) {
       <Form
         action="/koreksi"
         label="Kirim"
-        params={lesson ? { field: "attendance", lesson: lesson.id } : {}}
+        params={
+          lesson
+            ? { field: "attendance", lesson: lesson.id, term: term.id }
+            : { term: term.id }
+        }
       >
         {lesson ? (
           <Field
@@ -395,6 +410,7 @@ function Course() {
           </small>
           <h2>{l.topic}</h2>
           <p className="pre">{l.module}</p>
+          <p>{l.journal}</p>
           {l.pdf && (
             <a className="text" href={"/modul/" + l.id}>
               <Icon name="download" />
@@ -535,7 +551,7 @@ export default function Student() {
             >
               <Icon name={i} />
               <span>{label}</span>
-              <b>{["Dashboard", "Jadwal", "Hasil Studi", "Profil"][k]}</b>
+              <b>{["Dashboard", "Jadwal", "Hasil Studi", "Profil", "TU"][k]}</b>
             </a>
           ))}
         </nav>
@@ -598,6 +614,8 @@ export default function Student() {
             jadwal: detail ? <Course /> : <Schedule />,
             "hasil-studi": <Grades />,
             profil: <Profile />,
+            layanan:
+              d.role === "student" ? <Services period={term.id} /> : null,
             notifikasi: <Inbox />,
             rekap: (
               <Card title="Rekap Kehadiran">

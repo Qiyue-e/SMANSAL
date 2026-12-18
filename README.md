@@ -7,7 +7,11 @@ Website sekolah dan Portal Murid dalam satu aplikasi. Laravel 12 menangani sesi,
 | `/` | Profil, program, berita, agenda, penerimaan, pencarian dan kontak |
 | `/murid/masuk` | Masuk, aktivasi, pemulihan dengan kode sekali pakai, demo opsional |
 | `/murid` | Jadwal, materi, presensi, hasil studi, transkrip, profil dan notifikasi |
-| `/admin` dan `/akademik` | Kelola kelas, pertemuan, nilai dan presensi. Admin juga mengelola murid, koreksi dan konten |
+| `/admin` | Masuk staf, aktivasi undangan dan OTP |
+| `/akademik` | Jurnal, presensi dan nilai oleh guru pengampu |
+| `/staf/tu` | Dashboard, layanan, data siswa, jadwal, persuratan, laporan dan penugasan sesuai mandat |
+| `/staf/tu/konten` | Editor dan peninjau berita, agenda dan pengumuman publik |
+| `/murid/layanan` | Permohonan, kelengkapan, registrasi, koreksi dan unduhan pribadi |
 
 ## Instalasi
 
@@ -54,10 +58,20 @@ php artisan portal:staff admin@example.org
 php artisan portal:staff guru@example.org --teacher
 ```
 
-1. Masuk sebagai admin di `/admin`. Di **Murid**, buat semester dan daftarkan siswa menggunakan nomor serta email unik. Untuk semester berikutnya gunakan pendaftaran ulang. Nama kelas berawalan DEMO- dicadangkan.
-2. Setelah memverifikasi identitas murid, pilih **Buat kode**. Sampaikan kode secara pribadi. Murid memakai nomor atau email, kode dan password baru melalui **Aktivasi akun** atau **Lupa Password?**. Kode sekali pakai berlaku 15 menit. Tidak ada password bawaan atau pengiriman email otomatis.
-3. Di **Akademik**, buat mata pelajaran dengan semester dan nama kelas yang sama. Pilih akun guru pengampu. Guru dapat membuat pertemuan, menyertakan materi, menandai sesi terlaksana, dan memasukkan presensi serta nilai. Nilai lengkap tiap semester muncul di transkrip yang dapat dicetak ke PDF.
-4. Admin meninjau koreksi pada tab **Koreksi** dan memperbarui halaman publik melalui **Konten**. Buka entri, simpan revisi sebagai draf, periksa lagi dan terbitkan. Konten berstatus arsip tetap tersedia sebagai sumber revisi.
+Atur `APP_URL` dan seluruh variabel `MAIL_*` untuk SMTP sekolah sebelum masuk. Gunakan SMTP penampung lokal saat pengembangan. Aplikasi menolak pengiriman lewat log dan array di luar pengujian. Jangan gunakan email siswa atau staf sungguhan di lingkungan uji.
+
+1. Masuk di `/admin` dengan email atau ID pegawai dan kode enam digit dari email. Admin sistem mengundang staf dan guru melalui **Penugasan**. Beri mandat, tanggal, dasar penugasan dan cakupan seperti `X-1,X-2` atau `*`. Untuk pengesah surat masukkan kode yang diizinkan dari `SKA,SKP,PIN,SKL,UMUM`. Pilih peran aktif lewat menu profil.
+2. TU Akademik membuat semester, rombel, pengampu, kalender libur dan jadwal. Aktifkan semester agar murid dapat melihatnya. Pengampu mengisi jurnal, presensi dan nilai. Pengesahan semester memerlukan mandat tersendiri.
+3. TU Kesiswaan memasukkan murid atau mengimpor templat Excel atau CSV. Simpan nomor sebagai teks. Periksa pratinjau dan ajukan ke Kepala TU dari akun berbeda. Setelah persetujuan dan tanggal efektif, verifikasi kontak lalu kirim undangan. Tautan berlaku 15 menit, sekali pakai. Tidak ada password bawaan.
+4. Di Layanan TU, murid memilih layanan dan mengirim kelengkapan. Persuratan memeriksa data dan mengajukan draf. Pengesah terpisah mengalokasikan nomor saat menyetujui. Petugas mengunggah PDF yang sudah ditandatangani atau mencatat penyerahan fisik. Tanda tangan dilakukan di luar sistem.
+5. Editor membuat draf, melengkapi metadata dan mengajukan tinjauan. Peninjau lain menjadwalkan atau menerbitkan revisi. URL lama mengikuti artikel yang berganti alamat. Berkas siswa disimpan terpisah dari media berita.
+6. Jalankan `php artisan schedule:work` sebagai proses terpantau atau jalankan `php artisan schedule:run` setiap menit melalui cron. Tugas `portal:tick` berjalan setiap 30 detik untuk penayangan, perubahan bertanggal, percobaan pengiriman ulang dan eskalasi tiket. Gunakan cache bersama yang mendukung penguncian dan penyimpanan privat bersama bila server lebih dari satu.
+
+## Pembaruan instalasi lama
+
+Cadangkan database dan penyimpanan privat. Uji pemulihan pada salinan terpisah. Cocokkan jumlah akun, penempatan, nomor register, tautan dokumen dan akses lintas peran. Siapkan SMTP sebelum migrasi karena semua staf memerlukan OTP. Jalankan `composer install`, `npm ci`, `npm run build`, `php artisan migrate --force` dan mulai ulang scheduler. Jangan menjalankan seeder demo pada produksi. Verifikasi semester aktif dan mandat baru. Tinjau permohonan lama di tabel requests sebelum peralihan karena antrean baru memakai tickets.
+
+Konfirmasikan konfigurasi sekolah pada `.env.example` dan `config/office.php`. Nilai awal memakai nomor 10 digit, domain students.smansal.co.id, zona Asia/Jakarta, satu hari kerja Senin sampai Jumat di luar hari libur, register tahunan dan tinjauan arsip keluar setelah lima tahun. Retensi menandai berkas untuk diperiksa tanpa penghapusan otomatis. Sesuaikan templat awal dengan kop, penandatangan dan aturan resmi sekolah.
 
 ## Pengujian
 
@@ -68,7 +82,9 @@ composer test
 python3 tests/smoke.py 8000
 ```
 
-`composer test` memerlukan PostgreSQL lokal khusus uji yang telah dimigrasikan. Pengujian menggunakan transaksi yang dibatalkan di akhir. Uji HTTP memerlukan Python 3 dan server lokal dengan data demo aktif. Periksa juga tampilan layar kecil, akses guru, dan konfigurasi HTTPS di lingkungan tujuan.
+`composer test` memerlukan PostgreSQL lokal khusus uji yang telah dimigrasikan. Pengujian menggunakan transaksi yang dibatalkan di akhir. Uji HTTP memerlukan Python 3 dan server lokal dengan data demo aktif. Gunakan `TU_BENCH=1 php tests/portal.php` untuk mengukur pembacaan dan filter direktori dengan tambahan 5.000 akun sementara. Pengukuran tersebut hanya mencakup PHP dan PostgreSQL lokal.
+
+Pengujian mencakup aspek dari TU01 sampai TU28. Klaim ganda, persetujuan berulang dan konflik revisi disimulasikan berurutan. Pengujian surat menyimulasikan berkas tidak tersedia. Uji media menggunakan data tiruan. Sebelum peluncuran, uji pengguna serentak di dua browser, tampilan ponsel, pemutaran video bertakarir, ekspor XLSX dan cetak PDF melalui browser, kegagalan jaringan, SMTP, waktu publikasi nyata, pemulihan cadangan harian dan latensi dari perangkat sekolah.
 
 ## Tur 3D opsional
 
@@ -83,6 +99,6 @@ Sertakan hasil `public/tur-sekolah.glb` dan `public/tur-sekolah.mp4` saat deploy
 ## Sebelum produksi
 
 - Gunakan HTTPS, `APP_ENV=production`, `APP_DEBUG=false`, `SESSION_SECURE_COOKIE=true`, `PORTAL_DEMO=false`, dan `APP_URL` yang benar. Gunakan akun database aplikasi dengan izin terbatas setelah migrasi.
-- Siapkan penyimpanan persisten untuk `storage` dan izin tulis untuk `bootstrap/cache`. Modul PDF disimpan privat di server Laravel. Sesuaikan batas unggah PHP untuk file 5 MB. Siapkan cadangan database dan modul secara terpisah.
-- Tinjau dan ganti data contoh sebelum peluncuran. Versi ini tidak mengimpor akun, data atau unggahan dari situs lama. Publikasi konten dilakukan secara manual oleh admin. Pengelolaan media publik menggunakan berkas di folder public.
+- Siapkan penyimpanan persisten untuk `storage` dan izin tulis untuk `bootstrap/cache`. Modul PDF disimpan privat di server Laravel. Sesuaikan upload_max_filesize dan post_max_size serta batas proksi untuk lampiran 5 MB dan media 20 MB. Siapkan cadangan database dan modul secara terpisah.
+- Tinjau dan ganti data contoh sebelum peluncuran. Versi ini tidak mengimpor akun, data atau unggahan dari situs lama. Konten profil, program dan penerimaan awal berasal dari database/seeders/school.json. Pengelolaan redaksi difokuskan pada berita, agenda dan pengumuman.
 - Lisensi font, ikon dan animasi ada di `public/OFL.txt`, `public/lucide-license.txt` dan `public/motion-license.txt`.

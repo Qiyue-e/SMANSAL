@@ -1507,4 +1507,33 @@ button:active,
     display: flex;
   }
 }
-#side nav a.pupil-link{background:#a4c6ff22;color:white;border:1px solid #a4c6ff33;font-weight:700;margin-right:16px;width:calc(100% - 16px)}.rail #side nav a.pupil-link{padding-left:15px;width:54px}
+#side nav a.pupil-link {
+  background: #a4c6ff22;
+  color: white;
+  border: 1px solid #a4c6ff33;
+  font-weight: 700;
+  margin-right: 16px;
+  width: calc(100% - 16px);
+}
+.rail #side nav a.pupil-link {
+  padding-left: 15px;
+  width: 54px;
+}
+.detail figure img,
+.detail figure video {
+  width: 100%;
+  border-radius: 16px;
+}
+.detail .articleimg {
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.detail figcaption {
+  font-size: 0.84rem;
+  color: #50627b;
+}
+.detail blockquote {
+  margin: 20px 0;
+  border-left: 4px solid #6952ce;
+  padding-left: 20px;
+}

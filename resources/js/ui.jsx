@@ -126,18 +126,23 @@ export async function send(action, body) {
       "X-CSRF-TOKEN": document.querySelector("meta[name=csrf-token]").content,
     },
     body,
+  }).catch(() => {
+    throw new Error("Koneksi terputus. Periksa jaringan lalu coba lagi.");
   });
   const result = await response.json().catch(() => ({}));
   if (!response.ok)
-    throw new Error(
-      {
-        419: "Sesi berakhir. Muat ulang halaman.",
-        429: "Terlalu banyak percobaan. Tunggu beberapa menit.",
-        500: "Tidak bisa menyimpan data. Periksa isian lalu coba lagi.",
-      }[response.status] ||
-        Object.values(result.errors || {}).flat()[0] ||
-        result.message ||
-        "Gagal memproses permintaan.",
+    throw Object.assign(
+      new Error(
+        {
+          419: "Sesi berakhir. Muat ulang halaman.",
+          429: "Terlalu banyak percobaan. Tunggu beberapa menit.",
+          500: "Tidak bisa menyimpan data. Periksa isian lalu coba lagi.",
+        }[response.status] ||
+          Object.values(result.errors || {}).flat()[0] ||
+          result.message ||
+          "Gagal memproses permintaan.",
+      ),
+      { fields: result.errors },
     );
   return result;
 }
@@ -176,6 +181,16 @@ export function Form({
       form.reset();
     } catch (e) {
       setError(e.message);
+      const field = form.elements.namedItem(Object.keys(e.fields || {})[0]);
+      if (field?.focus && field.type !== "hidden") {
+        field.setCustomValidity(e.message);
+        field.addEventListener("input", () => field.setCustomValidity(""), {
+          once: true,
+        });
+        field.focus();
+        field.reportValidity();
+        field.setCustomValidity("");
+      }
     } finally {
       setBusy(false);
     }

@@ -1,0 +1,346 @@
+body.office {
+  background: #f4f6fb;
+  color: #182340;
+  --violet: #6841d8;
+  min-height: 100vh;
+}
+.tu-shell {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+}
+.tu-side {
+  position: sticky;
+  top: 0;
+  background: #111f40;
+  color: #d4ddf5;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  height: 100dvh;
+  overflow: auto;
+  padding: 28px 16px;
+  z-index: 20;
+}
+.tu-side .tu-brand {
+  font-size: 1.18rem;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  color: white;
+  padding: 0 7px 21px;
+  border-bottom: 1px solid #ffffff20;
+}
+.tu-side small {
+  color: #acbde4;
+  font-size: 0.79rem;
+  margin-top: 3px;
+}
+.tu-side nav {
+  display: grid;
+  gap: 6px;
+}
+.tu-side nav a,
+.tu-side > form button,
+.tu-side > a:not(.tu-brand) {
+  font-weight: 600;
+  padding: 12px 14px;
+  border-radius: 10px;
+  gap: 13px;
+  font-size: 0.91rem;
+}
+.tu-side nav a:hover {
+  background: #243458;
+}
+.tu-side nav a[aria-current="page"] {
+  background: linear-gradient(110deg, #7956ea, #603ed6);
+  color: white;
+}
+.tu-side > form {
+  margin-top: auto;
+}
+.tu-side > form button {
+  color: #f1f4ff;
+}
+.tu-top {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  background: #fff;
+  border-bottom: 1px solid #e3e7f1;
+  padding: 15px clamp(16px, 3vw, 54px);
+}
+.tu-top select {
+  width: auto;
+  max-width: 260px;
+}
+.tu-find {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(460px, 45%);
+  margin-right: auto;
+  border: 1px solid #dce1ed;
+  border-radius: 12px;
+  padding: 0 14px;
+  color: #606d8b;
+}
+.tu-find input {
+  border: none;
+  padding-left: 0;
+  font-size: 0.92rem;
+}
+.tu-pop {
+  position: relative;
+}
+.tu-pop summary {
+  padding: 3px;
+}
+.tu-pop summary:after,
+.tu-panel > summary:after {
+  display: none;
+}
+.tu-pop > div {
+  position: absolute;
+  right: 0;
+  top: 56px;
+  width: min(370px, 85vw);
+  background: white;
+  padding: 18px;
+  box-shadow: 0 15px 50px #19214822;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  max-height: 72vh;
+  overflow: auto;
+  display: grid;
+  gap: 12px;
+}
+.tu-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 1630px;
+  margin: auto;
+  gap: 22px;
+  padding: 30px clamp(16px, 3vw, 54px) 64px;
+}
+.tu-body h1 {
+  margin-top: 6px;
+  font-size: clamp(1.55rem, 2.6vw, 2rem);
+}
+.tu-main .card {
+  min-width: 0;
+  padding: clamp(16px, 1.8vw, 28px);
+  border-radius: 17px;
+  box-shadow: 0 5px 20px #20356304;
+}
+.office .card > .heading {
+  padding-bottom: 12px;
+}
+.tu-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.tu-stats > * {
+  padding: 19px;
+  display: grid;
+  gap: 10px;
+  text-align: left;
+  align-content: space-between;
+  background: #fff;
+  border: 1px solid #e0e4ef;
+  border-radius: 17px;
+  position: relative;
+}
+.tu-stats > *:hover,
+.tu-stats > [aria-pressed="true"] {
+  border-color: #785dda;
+  box-shadow: 0 3px 16px #785dda13;
+}
+.tu-stats small {
+  font-weight: 600;
+}
+.tu-stats strong {
+  font-size: 1.9rem;
+  color: #5841cc;
+}
+.tu-stats > :nth-child(2) strong {
+  color: #b05a13;
+}
+.tu-stats > :nth-child(3) strong {
+  color: #ba364f;
+}
+.tu-stats > :nth-child(4) strong {
+  color: #137554;
+}
+.tu-quick {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.tu-filter,
+.tu-compose {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 14px;
+  margin: 14px 0;
+  align-items: end;
+}
+.tu-compose {
+  grid-template-columns: minmax(0, 1.7fr) minmax(275px, 1fr);
+  align-items: start;
+  gap: 22px;
+}
+.tu-line {
+  border-top: 1px solid #e3e8ef;
+  padding: 16px 0;
+  overflow-wrap: anywhere;
+}
+.tu-line > b {
+  display: block;
+}
+.office .stack {
+  margin-block: 14px;
+  gap: 14px;
+  max-width: 100%;
+}
+.office .stack:has(> button:only-child) {
+  margin: 0;
+}
+.office .stack > button:only-child {
+  width: fit-content;
+}
+.office .primary,
+.office .secondary {
+  font-size: 0.88rem;
+  min-height: 41px;
+  padding: 10px 15px;
+}
+.office .tu-grid td {
+  white-space: normal;
+  min-width: 90px;
+}
+.office .tu-grid th {
+  background: #f5f7fc;
+  color: #4b5979;
+}
+.tu-prose {
+  min-height: 290px;
+  line-height: 1.8;
+  padding: 18px;
+  border: 1px solid #d7dced;
+  border-radius: 12px;
+  background: white;
+  overflow: auto;
+}
+.tu-preview {
+  margin: auto;
+  display: grid;
+  gap: 12px;
+}
+.tu-preview img,
+.tu-preview video,
+.tu-prose img {
+  max-width: 100%;
+}
+.tu-cover {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.office pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.office :focus-visible {
+  outline: 3px solid #7451da;
+  outline-offset: 2px;
+}
+.tu-menu {
+  display: none;
+}
+@media (max-width: 1040px) {
+  .tu-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tu-menu {
+    display: flex;
+  }
+  .tu-side {
+    position: fixed;
+    left: 0;
+    top: 0;
+    display: none;
+    width: 260px;
+  }
+  .tu-side.show {
+    display: flex;
+  }
+  .tu-shade {
+    position: fixed;
+    inset: 0;
+    background: #0a163860;
+    z-index: 15;
+  }
+}
+@media (max-width: 740px) {
+  .tu-top {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .tu-find {
+    width: 100%;
+    order: 5;
+  }
+  .tu-top select {
+    margin-left: auto;
+    max-width: 45vw;
+  }
+  .tu-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .tu-stats > * {
+    padding: 14px;
+  }
+  .tu-compose,
+  .office .two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tu-pop > div {
+    position: fixed;
+    top: 74px;
+    right: 12px;
+  }
+  .tu-body {
+    padding-top: 18px;
+    gap: 15px;
+  }
+  .tu-top {
+    position: relative;
+  }
+}
+@media print {
+  .tu-side,
+  .tu-top,
+  .tu-quick,
+  .noprint {
+    display: none !important;
+  }
+  .tu-shell,
+  .tu-body,
+  .tu-grid {
+    display: block !important;
+    overflow: visible;
+  }
+  .office .card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .tu-grid tr {
+    break-inside: avoid;
+  }
+}
