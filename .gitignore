@@ -1,0 +1,17 @@
+/.env
+/.env.*
+!/.env.example
+/vendor
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/bootstrap/cache/*.php
+/database/*.sqlite*
+/auth.json
+*.log
+*.pem
+*.key
+.DS_Store
+/.idea
+/.vscode
