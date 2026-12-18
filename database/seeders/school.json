@@ -1,0 +1,185 @@
+[
+  [
+    "sekolah",
+    "Identitas",
+    {
+      "title": "SMA Cakrawala",
+      "level": "Sekolah Menengah Atas",
+      "logo": "/favicon.svg",
+      "zone": "Asia/Jakarta",
+      "intro": "Temukan minatmu, kembangkan bakat, dan bersiaplah meraih cita-cita bersama kami.",
+      "address": "Jl. Cakrawala No. 12, Kota Serang, Banten",
+      "hours": "Senin–Jumat, 07.30–15.30",
+      "email": "info@cakrawala.example",
+      "phone": "",
+      "wa": "",
+      "map": "",
+      "example": "Ya",
+      "nav": "Beranda\nProfil Sekolah\nProgram\nInformasi\nPenerimaan\nKontak",
+      "history": "Sekolah ini berawal dari kelas belajar masyarakat di Serang. Kini siswa belajar melalui eksperimen, proyek lintas mata pelajaran, dan kegiatan seni.",
+      "vision": "Menjadi sekolah tempat setiap murid berani bertanya, berkarya, dan peduli kepada sesama.",
+      "mission": "Membimbing murid melalui proyek nyata.\nMembangun kebiasaan membaca dan berdiskusi.\nMenghubungkan kelas dengan komunitas di sekitar sekolah.",
+      "greeting": "Selamat datang di SMA Cakrawala. Kami mengajak keluarga untuk melihat bagaimana para murid belajar, dari meneliti air di laboratorium hingga berlatih tari di sanggar.",
+      "facilityImage": "/p3.webp",
+      "facilities": "Perpustakaan, laboratorium sains, ruang robotika, dan sanggar seni.",
+      "privacy": "Situs ini menyimpan preferensi animasi pada perangkat Anda dan menghitung kunjungan serta interaksi tanpa menyimpan kata kunci pencarian. Akun staf dan riwayat perubahan disimpan untuk pengelolaan situs. Pendaftaran dilakukan melalui kanal sekolah yang terpisah."
+    }
+  ],
+  [
+    "reguler",
+    "Penerimaan",
+    {
+      "title": "Jalur Reguler",
+      "year": "2027/2028",
+      "start": "2026-12-14T08:00",
+      "end": "2027-02-26T15:00",
+      "steps": "14 Desember 2026 – 26 Februari 2027 | Pendaftaran\n1–5 Maret 2027 | Verifikasi berkas\n10 Maret 2027 | Pengumuman hasil",
+      "requirements": "Salinan kartu keluarga\nSalinan akta kelahiran\nRapor semester 1–5 SMP atau sederajat\nSurat keterangan siswa aktif atau ijazah",
+      "body": "Siapkan dokumen sesuai daftar. Hubungi panitia untuk memastikan jadwal verifikasi dan kanal pengiriman berkas.",
+      "faq": "Apakah berkas diunggah di sini? | Tidak. Gunakan kanal yang dikonfirmasi panitia.\nApakah boleh mendaftar sebelum lulus SMP? | Ya, dengan surat keterangan siswa aktif.",
+      "cost": "Rincian biaya belum diumumkan."
+    }
+  ],
+  [
+    "sains",
+    "Program",
+    {
+      "title": "Sains dan Riset",
+      "category": "Akademik",
+      "summary": "Selidiki kualitas air dan susun laporan penelitian pertamamu.",
+      "body": "Praktikum biologi dan kimia, pengambilan sampel air, serta presentasi hasil penelitian.",
+      "target": "Kelas X–XII",
+      "image": "/p0.webp",
+      "rank": "1",
+      "featured": "Ya"
+    }
+  ],
+  [
+    "robotika",
+    "Program",
+    {
+      "title": "Robotika dan Coding",
+      "category": "Ekstrakurikuler",
+      "summary": "Rakit robot beroda dan tulis kode untuk mengendalikan geraknya.",
+      "body": "Perakitan rangka, pemrograman sensor, dan uji lintasan beregu. Peserta pemula bisa mulai tanpa pengalaman pemrograman.",
+      "target": "Kelas X–XI",
+      "image": "/p1.webp",
+      "rank": "2",
+      "featured": "Ya"
+    }
+  ],
+  [
+    "seni",
+    "Program",
+    {
+      "title": "Seni dan Budaya",
+      "category": "Ekstrakurikuler",
+      "summary": "Pelajari tari tradisional dan tampil bersama teman di panggung sekolah.",
+      "body": "Latihan gerak, pengenalan musik pengiring, serta produksi pentas akhir semester.",
+      "target": "Kelas X–XII",
+      "image": "/p2.webp",
+      "rank": "3",
+      "featured": "Ya"
+    }
+  ],
+  [
+    "penerimaan-baru",
+    "Pengumuman",
+    {
+      "title": "Penerimaan murid baru tahun ajaran 2027/2028",
+      "date": "2026-12-14",
+      "priority": "5",
+      "end": "2027-02-26T15:00",
+      "body": "Pendaftaran jalur reguler dibuka mulai 14 Desember. Silakan periksa persyaratan dan jadwal verifikasi pada halaman penerimaan."
+    }
+  ],
+  [
+    "libur",
+    "Pengumuman",
+    {
+      "title": "Jam layanan selama libur semester",
+      "date": "2026-12-17",
+      "priority": "1",
+      "end": "2027-01-04T00:00",
+      "body": "Selama libur semester, layanan tata usaha dibuka pada hari kerja pukul 08.00–12.00 WIB, kecuali hari libur nasional."
+    }
+  ],
+  [
+    "sampel-air",
+    "Berita",
+    {
+      "title": "Siswa kelas X meneliti kualitas air di sekitar sekolah",
+      "date": "2026-12-16",
+      "body": "Kelompok riset kelas X membandingkan tingkat keasaman air dari beberapa titik di lingkungan sekolah. Mereka mencatat hasil pengukuran dan mendiskusikan perbedaan antar lokasi di laboratorium.",
+      "image": "/p0.webp"
+    }
+  ],
+  [
+    "pentas",
+    "Berita",
+    {
+      "title": "Sanggar tari menyiapkan pentas akhir semester",
+      "date": "2026-12-11",
+      "body": "Anggota sanggar berlatih formasi kelompok dan menyiapkan kostum untuk pentas bersama orang tua. Setiap kelompok memilih satu tarian daerah dan mengenalkan asal-usulnya.",
+      "image": "/p2.webp"
+    }
+  ],
+  [
+    "uji-robot",
+    "Berita",
+    {
+      "title": "Tim robotika menguji sensor di lintasan baru",
+      "date": "2026-12-05",
+      "body": "Murid mencoba tiga pengaturan sensor untuk membantu robot mengikuti garis hitam. Setiap tim mencatat waktu tempuh dan memperbaiki program setelah uji pertama.",
+      "image": "/p1.webp"
+    }
+  ],
+  [
+    "rapor",
+    "Agenda",
+    {
+      "title": "Pembagian rapor semester ganjil",
+      "place": "Ruang kelas masing-masing",
+      "body": "Orang tua atau wali bertemu wali kelas untuk membahas perkembangan belajar.",
+      "start": "2026-12-19T08:00",
+      "end": "2026-12-19T11:00",
+      "status": "Sesuai jadwal"
+    }
+  ],
+  [
+    "kunjungan",
+    "Agenda",
+    {
+      "title": "Kunjungan calon murid",
+      "place": "Aula sekolah",
+      "body": "Calon murid dan keluarga dapat melihat kelas serta mencoba kegiatan di laboratorium.",
+      "start": "2027-01-09T08:00",
+      "end": "2027-01-09T11:00",
+      "status": "Sesuai jadwal"
+    }
+  ],
+  [
+    "gelar",
+    "Agenda",
+    {
+      "title": "Gelar karya siswa",
+      "place": "Halaman sekolah",
+      "body": "Pameran karya riset dan pertunjukan seni terbuka untuk keluarga murid.",
+      "start": "2027-01-23T08:00",
+      "end": "2027-01-23T11:00",
+      "status": "Sesuai jadwal"
+    }
+  ],
+  [
+    "orientasi",
+    "Agenda",
+    {
+      "title": "Pertemuan orang tua",
+      "place": "Aula sekolah",
+      "body": "Diskusi persiapan semester bersama wali kelas.",
+      "start": "2027-02-06T08:00",
+      "end": "2027-02-06T11:00",
+      "status": "Sesuai jadwal"
+    }
+  ]
+]

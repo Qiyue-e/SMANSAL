@@ -15,3 +15,8 @@
 .DS_Store
 /.idea
 /.vscode
+
+/public/tur-sekolah.glb
+/public/tur-sekolah.mp4
+
+__pycache__/
